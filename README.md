@@ -8,20 +8,28 @@ A parking controller receives repeated and sometimes invalid sensor changes. Thi
 
 The parking model tracks occupied spots and distinguishes unsupported identifiers from valid status changes. An independent occupancy journal checks spot bounds, identifies repeated states and records free-space count, peak occupancy and status-change evidence.
 
+### Idempotent occupancy events
+
+The occupancy journal rejects out-of-range spot identifiers and does not double-count a repeated occupied/free state.
+
 ```mermaid
 flowchart TD
-    A["Spot count and occupancy events"]
-    B["Update simulated parking state"]
-    C["Record idempotent occupancy journal"]
-    D["Capacity and duplicate report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Spot capacity and events"] --> B["Read next spot and requested state"]
+    B --> C{"Spot inside configured bounds?"}
+    C -->|No| D["Count invalid input"]
+    C -->|Yes| E{"State already equals request?"}
+    E -->|Yes| F["Count duplicate without modifying occupancy"]
+    E -->|No| G{"Occupied requested?"}
+    G -->|Yes| H["Add spot to occupied set"]
+    G -->|No| I["Remove spot from occupied set"]
+    F --> J["Record occupancy and free spots"]
+    H --> J
+    I --> J
+    D --> K{"Events remain?"}
+    J --> K
+    K -->|Yes| B
+    K -->|No| L["Peak occupancy, invalid and duplicate counts"]
 ```
-
-The two branches use the same input. `occupancy_journal.py` contributes its own findings to the report assembled by `parking_session.py`, so the results can be inspected side by side.
 
 ## Getting started
 
