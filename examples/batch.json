@@ -1,0 +1,58 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "capacity": 3,
+      "events": [
+        {
+          "spot": 1,
+          "occupied": true
+        },
+        {
+          "spot": 1,
+          "occupied": true
+        },
+        {
+          "spot": 2,
+          "occupied": true
+        },
+        {
+          "spot": 1,
+          "occupied": false
+        },
+        {
+          "spot": 4,
+          "occupied": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "capacity": 3,
+      "events": [
+        {
+          "spot": 1,
+          "occupied": true
+        },
+        {
+          "spot": 1,
+          "occupied": true
+        },
+        {
+          "spot": 2,
+          "occupied": true
+        },
+        {
+          "spot": 1,
+          "occupied": false
+        },
+        {
+          "spot": 4,
+          "occupied": true
+        }
+      ]
+    }
+  }
+]
